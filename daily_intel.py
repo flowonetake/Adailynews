@@ -1623,7 +1623,7 @@ def collect_cffex_positions() -> dict[str, Any]:
         day_notes = []
         for var in target_vars:
             try:
-                payload = ak.get_cffex_rank_table(date=day, vars_list=[var])
+                payload = ak.futures_rank_table_cffex(date=day, symbols=var)
                 if isinstance(payload, dict):
                     var_rows = []
                     for contract, frame in payload.items():
@@ -3267,7 +3267,7 @@ def deepseek_summary(
     if not api_key:
         return None, "未设置 DEEPSEEK_API_KEY"
     model = model or os.environ.get("LLM_MODEL") or os.environ.get("DEEPSEEK_MODEL") or "deepseek-v4-pro"
-    base_url = (os.environ.get("LLM_BASE_URL") or "https://api.deepseek.com").rstrip("/")
+    base_url = (os.environ.get("LLM_BASE_URL") or "https://api.agnes-ai.cn/v1").rstrip("/")
     payload = {
         "model": model,
         "messages": [
