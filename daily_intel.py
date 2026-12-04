@@ -3263,10 +3263,11 @@ def deepseek_summary(
     api_key: str | None = None,
     model: str | None = None,
 ) -> tuple[str | None, str | None]:
-    api_key = api_key or os.environ.get("DEEPSEEK_API_KEY")
+    api_key = api_key or os.environ.get("LLM_API_KEY") or os.environ.get("DEEPSEEK_API_KEY")
     if not api_key:
         return None, "未设置 DEEPSEEK_API_KEY"
-    model = model or os.environ.get("DEEPSEEK_MODEL", "deepseek-v4-pro")
+    model = model or os.environ.get("LLM_MODEL") or os.environ.get("DEEPSEEK_MODEL") or "deepseek-v4-pro"
+    base_url = (os.environ.get("LLM_BASE_URL") or "https://api.deepseek.com").rstrip("/")
     payload = {
         "model": model,
         "messages": [
@@ -3292,7 +3293,7 @@ def deepseek_summary(
     }
     headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
     try:
-        r = requests.post("https://api.deepseek.com/chat/completions", headers=headers, json=payload, timeout=60)
+        r = requests.post(f"{base_url}/chat/completions", headers=headers, json=payload, timeout=60)
         r.raise_for_status()
         data = r.json()
         return data["choices"][0]["message"]["content"].strip(), None
