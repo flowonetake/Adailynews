@@ -1807,7 +1807,7 @@ def collect_cffex_positions() -> dict[str, Any]:
         "empty_reason": empty_reason,
         "diagnostics": diagnostics[:20],
         "date_policy": date_policy,
-        "source_note": f"数据源为 akshare.get_cffex_rank_table，即中金所前20会员持仓排名；{date_policy}；中信期货单列，其它重点机构含中信建投、国泰君安、华泰、海通、广发、银河、申万、招商；净值=多单-空单；按 IF/IC/IH/IM 全部合约加总。",
+        "source_note": f"数据源为 akshare.futures_rank_table_cffex，即中金所前20会员持仓排名；{date_policy}；中信期货单列，其它重点机构含中信建投、国泰君安、华泰、海通、广发、银河、申万、招商；净值=多单-空单；按 IF/IC/IH/IM 全部合约加总。",
         "aggregate": aggregate,
         "aggregate_rows": aggregate_rows,
         "five_day_directions": five_day_directions[:5],
