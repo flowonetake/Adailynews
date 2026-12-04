@@ -771,7 +771,7 @@ def collect_akshare_daily_close_overrides(codes: list[str], max_seconds: int = 1
         if time.monotonic() >= deadline:
             break
         try:
-            df = ak.stock_zh_a_hist(symbol=code, period="daily", start_date=start, end_date=end, adjust="")
+            df = ak.stock_zh_a_hist_em(symbol=code, period="daily", start_date=start, end_date=end, adjust="")
             rows = jsonable(df) or []
             closed_rows = []
             for row in rows:
@@ -1154,7 +1154,7 @@ def collect_news() -> dict[str, Any]:
     event_groups = configured_focus_event_groups()
     focus: dict[str, list[dict[str, Any]]] = {topic: [] for topic in focus_topics}
     try:
-        df = ak.stock_info_global_em()
+        df = ak.stock_news_global_em()
         for row in (jsonable(df) or [])[:160]:
             item = normalize_news_item("东财快讯", row)
             if is_theme_hit(item["text"]) or is_foreign_org_hit(item["text"]) or any(is_keyword_hit(item["text"], keywords) for keywords in event_groups.values()):
@@ -1241,8 +1241,8 @@ def collect_cls_news() -> dict[str, Any]:
 
     if not provider and ak is not None:
         for source_name, loader in [
-            ("财联社重点/akshare", lambda: ak.stock_info_global_cls(symbol="重点")),
-            ("财联社全部/akshare", lambda: ak.stock_info_global_cls(symbol="全部")),
+            ("财联社重点/akshare", lambda: ak.stock_news_global_cls(symbol="重点")),
+            ("财联社全部/akshare", lambda: ak.stock_news_global_cls(symbol="全部")),
         ]:
             try:
                 consume(source_name, jsonable(loader()) or [])
