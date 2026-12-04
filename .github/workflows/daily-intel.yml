@@ -48,8 +48,8 @@ jobs:
       - name: Generate report
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
-          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_BASE_URL: https://api.agnes-ai.cn/v1
+          LLM_MODEL: agnes-3.0-flash
         run: python daily_intel.py
 
       - name: Persist sector radar history
